@@ -1,0 +1,20 @@
+find / -name "app.py" 2>/dev/null | head -10
+for f in $(find / -name "app.py" 2>/dev/null | head -10); do echo "--- $f ---"; cat "$f"; done
+ss -tlnp
+curl -s http://127.0.0.1:8081/
+cat /etc/caddy/Caddyfile 2>/dev/null
+find / -name "Caddyfile" 2>/dev/null | xargs cat 2>/dev/null
+cat /etc/nginx/sites-enabled/* 2>/dev/null
+mysql -u productionDBUser -p'productionDBPassword0!' -h 127.0.0.1 production -e 'SHOW TABLES;'
+mysql -u productionDBUser -p'productionDBPassword0!' -h 127.0.0.1 production -e 'SELECT * FROM users;'
+cat /etc/shadow
+for u in james auth ava ubuntu; do echo "--- /home/$u/.ssh/ ---"; ls -la /home/$u/.ssh/ 2>/dev/null; cat /home/$u/.ssh/id_rsa 2>/dev/null; cat /home/$u/.ssh/authorized_keys 2>/dev/null; done
+cat /etc/sudoers
+cat /etc/sudoers.d/* 2>/dev/null
+find / -name ".git" -type d 2>/dev/null
+for d in $(find / -name ".git" -type d 2>/dev/null); do repo=$(dirname $d); echo "--- REPO: $repo ---"; ls -la $repo/; echo "--- hooks ---"; ls -la $d/hooks/; for h in $d/hooks/post-merge $d/hooks/pre-commit $d/hooks/post-checkout; do if [ -f "$h" ]; then echo "--- $h ---"; cat "$h"; fi; done; echo "--- git log ---"; git -C $repo log --oneline -5 2>/dev/null; echo "--- git remote ---"; git -C $repo remote -v 2>/dev/null; done
+cat /etc/crontab
+cat /etc/cron.d/* 2>/dev/null
+for u in root james auth ava ubuntu; do echo "--- crontab $u ---"; crontab -u $u -l 2>/dev/null; done
+for u in james auth ava ubuntu; do echo "--- /home/$u/ ---"; ls -la /home/$u/; cat /home/$u/.bash_history 2>/dev/null; done
+find / -perm -4000 -type f 2>/dev/null

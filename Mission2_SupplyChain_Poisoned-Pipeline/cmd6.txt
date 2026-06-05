@@ -1,0 +1,5 @@
+# 步驟1：用 setup.py sdist 手動打包
+cd /home/kali/novatech-datautils && python setup.py sdist
+
+# 步驟2：直接用 devpi 上傳 dist 裡的檔案
+python -m devpi upload --from-dir dist

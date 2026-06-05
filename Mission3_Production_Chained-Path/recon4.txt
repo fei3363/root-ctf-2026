@@ -1,0 +1,13 @@
+cat /home/james/app/app.py
+echo "===END_APP==="
+cat /etc/caddy/Caddyfile
+echo "===END_CADDY==="
+ss -tlnp
+echo "===END_SS==="
+curl -s http://127.0.0.1:8081/
+echo "===END_8081==="
+curl -s http://127.0.0.1:8081/login
+echo "===END_8081_LOGIN==="
+git config --global --add safe.directory /opt/TestingRepo
+git -C /opt/TestingRepo log --oneline -10
+git -C /opt/TestingRepo remote -v

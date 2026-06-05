@@ -1,0 +1,21 @@
+cat /home/james/app/app.py
+echo "===SPLIT==="
+curl -s http://127.0.0.1:8081/
+echo "===SPLIT==="
+ss -tlnp
+echo "===SPLIT==="
+cat /etc/caddy/Caddyfile 2>/dev/null
+echo "===SPLIT==="
+ls -la /opt/TestingRepo/
+ls -la /opt/TestingRepo/.git/hooks/
+cat /opt/TestingRepo/.git/hooks/post-merge 2>/dev/null
+stat /opt/TestingRepo/.git/hooks/post-merge 2>/dev/null
+echo "===SPLIT==="
+ls -la /root/TestingRepo/
+echo "===SPLIT==="
+git -C /opt/TestingRepo log --oneline -10
+git -C /opt/TestingRepo remote -v
+echo "===SPLIT==="
+ls -la /home/james/app/
+ls -la /home/ava/
+ls -la /home/auth/

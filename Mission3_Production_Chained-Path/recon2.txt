@@ -1,0 +1,9 @@
+find / -path "*/home/*/app*" -name "*.py" 2>/dev/null
+find / -name "Caddyfile" 2>/dev/null
+cat /etc/caddy/Caddyfile
+ss -tlnp
+curl -s http://127.0.0.1:8081/
+cat /etc/shadow | grep -E "james|auth|ava|ubuntu"
+mysql -u productionDBUser -p'productionDBPassword0!' -h 127.0.0.1 production -e 'SELECT * FROM users;'
+find / -name ".git" -type d 2>/dev/null | grep -v proc
+ls -la /home/james/ /home/auth/ /home/ava/ /home/ubuntu/
